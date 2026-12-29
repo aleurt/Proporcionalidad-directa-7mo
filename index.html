@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Crece al mismo ritmo? | Proporción directa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraph.css">
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<style>
+:root{--ink:#18243a;--muted:#5c6880;--blue:#3157c8;--cyan:#dff5f4;--lav:#eeeaff;--yellow:#fff2c9;--pink:#ffe8ec;--green:#dff4e7;--line:#dce3ef;--paper:#f7f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#243d91,#4677d7);color:white;padding:28px 20px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:8px 0}header p{max-width:760px;margin:10px 0 0;color:#edf3ff}
+.pill{display:inline-block;background:#ffffff24;border:1px solid #ffffff55;border-radius:99px;padding:4px 11px;font-size:.83rem}
+main{padding:22px 0 50px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #25375b0a}
+h2{font-size:1.35rem;margin:0 0 10px}h3{font-size:1.05rem;margin:0 0 8px}.muted{color:var(--muted)}.lead{font-size:1.08rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scenario{background:var(--yellow);border-radius:14px;padding:15px}.question{background:var(--lav);border-radius:12px;padding:12px;margin:10px 0}
+button{border:0;border-radius:11px;padding:10px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e9eefb;color:#263e8e}button:focus,input:focus{outline:3px solid #f4bd42;outline-offset:2px}
+input[type=number],input[type=text]{width:100%;padding:10px;border:1px solid #bbc6d9;border-radius:10px;font:inherit}
+label{display:block;font-weight:650;margin:8px 0 4px}.control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=range]{width:min(330px,100%);accent-color:var(--blue)}
+.big{font-size:1.65rem;font-weight:800;color:var(--blue)}.chip{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--cyan);font-size:.9rem;font-weight:650}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:center}th{background:#edf2ff}
+#jxgbox{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.representation{border:1px solid var(--line);border-radius:14px;padding:14px}
+.feedback{min-height:28px;font-weight:650;color:#1b7545}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.steps span{background:#edf2ff;border-radius:9px;padding:5px 9px;font-size:.85rem}
+textarea{width:100%;min-height:78px;border:1px solid #bbc6d9;border-radius:10px;padding:10px;font:inherit}
+footer{color:var(--muted);font-size:.9rem;padding:8px 0 24px}
+@media(max-width:760px){.grid,.three{grid-template-columns:1fr}.card{padding:16px}#jxgbox{height:300px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="pill">Matemática · 7° básico · Exploración colaborativa</span>
+<h1>¿Crece al mismo ritmo?</h1>
+<p>Una misión para descubrir cuándo dos cantidades aumentan juntas de manera proporcional. Explora, conversa, representa y construye una idea entre todas las personas del equipo.</p>
+</div></header>
+<main class="wrap">
+<section class="card">
+<h2>Antes de comenzar: una misión en equipo</h2>
+<div class="scenario"><strong>Contexto: feria escolar solidaria 🎟️</strong><br>El curso organizará una feria y venderá fichas para participar en los juegos. Cada ficha cuesta <strong>$500</strong>. El equipo necesita anticipar cuánto dinero reunirá según la cantidad de fichas vendidas.</div>
+<p class="lead">No buscamos responder rápido: buscamos descubrir una relación y explicar cómo la pensamos. Equivocarse, probar otra estrategia y cambiar de idea también es aprender.</p>
+<div class="grid three">
+<div><h3>🤝 Roles rotativos</h3><p class="muted">Coordinación, exploración digital, registro y vocería. Si el equipo tiene tres integrantes, una persona puede asumir dos roles.</p></div>
+<div><h3>💬 Acuerdo de conversación</h3><p class="muted">Escuchamos sin interrumpir, preguntamos antes de corregir y explicamos nuestras ideas con respeto.</p></div>
+<div><h3>💛 Semáforo emocional</h3><p class="muted">Elige cómo llegas: con curiosidad, con dudas o necesitando apoyo. Todas las respuestas son válidas.</p>
+<select id="mood" aria-label="Cómo me siento"><option>Con curiosidad</option><option>Con algunas dudas</option><option>Necesito que vayamos paso a paso</option></select></div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. Predice y conversa</h2>
+<p>Si se venden 2 fichas, ¿cuánto dinero se reúne? ¿Y si se venden 4? Antes de usar la herramienta, acuerden una predicción y expliquen por qué.</p>
+<div class="grid">
+<div><label for="prediction">Nuestra predicción para 4 fichas ($)</label><input id="prediction" type="number" min="0" step="500" placeholder="Escribe tu predicción"></div>
+<div><label for="reason">¿Cómo lo pensaron?</label><input id="reason" type="text" placeholder="Por ejemplo: sumamos..."></div>
+</div>
+<div class="question"><strong>Pregunta para dialogar:</strong> ¿Qué cambia cuando duplicamos la cantidad de fichas? ¿Qué creen que pasará con el dinero?</div>
+</section>
+
+<section class="card">
+<h2>2. Explora: mueve, observa y registra</h2>
+<p>Desliza el control. La herramienta mostrará la cantidad de fichas y el dinero reunido de forma simultánea. Luego compara los registros.</p>
+<div class="control"><label for="qty">Cantidad de fichas:</label><input id="qty" type="range" min="0" max="10" value="2"><span class="big" id="qtyOut">2</span></div>
+<div class="grid three">
+<div class="representation"><span class="chip">Representación verbal</span><p id="verbal">Por 2 fichas se reúnen $1.000.</p></div>
+<div class="representation"><span class="chip">Representación numérica</span><p>Dinero reunido:</p><div class="big" id="money">$1.000</div></div>
+<div class="representation"><span class="chip">Representación algebraica</span><p>Si <em>x</em> es la cantidad de fichas e <em>y</em> el dinero:</p><div class="big">y = 500x</div></div>
+</div>
+<div class="grid">
+<div class="representation"><h3>Tabla de valores</h3><table><thead><tr><th>Fichas (x)</th><th>Dinero ($) (y)</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+<div class="representation"><h3>Representación gráfica</h3><div id="jxgbox" class="jxgbox" aria-label="Gráfico de fichas y dinero"></div><p class="muted">Eje horizontal: fichas. Eje vertical: dinero en miles de pesos. El punto destacado corresponde a tu selección.</p></div>
+</div>
+<div class="question"><strong>Conversen y respondan:</strong>
+<ol><li>¿Qué patrón observan en la tabla?</li><li>¿Los puntos del gráfico parecen alinearse? ¿Qué podría significar?</li><li>¿Qué operación permite pasar de fichas a dinero?</li><li>Si se venden 7 fichas, ¿pueden anticipar el resultado sin mover el control?</li></ol></div>
+</section>
+
+<section class="card">
+<h2>3. Descubre la relación constante</h2>
+<p>Completen la siguiente exploración con los valores que aparecen en la tabla. Dividan el dinero (en pesos) por la cantidad de fichas.</p>
+<div class="grid">
+<div><label for="xcheck">Elijan una cantidad de fichas (mayor que cero)</label><input id="xcheck" type="number" min="1" max="10" value="4"></div>
+<div><label for="ycheck">Dinero correspondiente ($)</label><input id="ycheck" type="number" value="2000"></div>
+</div>
+<button id="checkRatio">Comprobar cociente</button>
+<p class="feedback" id="ratioFeedback" aria-live="polite"></p>
+<div class="question"><strong>Idea para construir:</strong> ¿El resultado de dividir el dinero por la cantidad de fichas cambia o se mantiene? ¿Cómo explicarían ese resultado con sus palabras?</div>
+</section>
+
+<section class="card">
+<h2>4. Reto cooperativo: ¿siempre es proporcional?</h2>
+<p>La feria propone dos formas de pago. Analicen en parejas y decidan cuál mantiene una relación de proporcionalidad directa.</p>
+<div class="grid">
+<div class="representation"><h3>Plan A</h3><p>Cada ficha cuesta $500, sin cobro adicional.</p><p><strong>Dinero = 500 × fichas</strong></p></div>
+<div class="representation"><h3>Plan B</h3><p>Se cobran $500 por ficha más $1.000 fijos por preparar el puesto.</p><p><strong>Dinero = 500 × fichas + 1.000</strong></p></div>
+</div>
+<label for="challenge">¿Cuál plan representa una proporcionalidad directa? Justifiquen con al menos dos ideas.</label>
+<textarea id="challenge" placeholder="Nuestro equipo piensa que... porque..."></textarea>
+<button id="reveal" class="secondary">Mostrar una pista</button>
+<p id="hint" class="muted" aria-live="polite"></p>
+<div class="question">Pista para el debate: cuando no se vende ninguna ficha, ¿cuánto dinero se paga en cada plan? ¿La relación pasa por el origen del gráfico?</div>
+</section>
+
+<section class="card">
+<h2>5. Cierre: ponemos en palabras lo aprendido</h2>
+<p>Completa primero individualmente y luego comparte tu idea con el equipo. No es necesario usar palabras técnicas perfectas: lo importante es explicar el razonamiento.</p>
+<label for="definition">Una relación es de proporcionalidad directa cuando...</label>
+<textarea id="definition" placeholder="Creo que ocurre cuando..."></textarea>
+<label for="evidence">¿Qué representación te ayudó más a comprender: verbal, tabla, expresión algebraica o gráfico? ¿Por qué?</label>
+<textarea id="evidence" placeholder="Me ayudó... porque..."></textarea>
+<label for="exit">¿Qué aporté hoy al equipo y qué me gustaría seguir practicando?</label>
+<textarea id="exit" placeholder="Hoy aporté... / Quiero practicar..."></textarea>
+<button id="finish">Revisar mi cierre</button>
+<p class="feedback" id="finishFeedback" aria-live="polite"></p>
+</section>
+<footer>Recurso de exploración para una clase de 80 minutos. Los datos se actualizan en esta página; no se envían ni almacenan en un servidor. Elaborado con JSXGraph.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('es-CL');
+let board=null, point=null, line=null;
+function initGraph(){
+ board=JXG.JSXGraph.initBoard('jxgbox',{boundingbox:[-0.6,5.8,10.8,-0.7],axis:false,showNavigation:false,showCopyright:false,pan:{enabled:false},zoom:{wheel:false}});
+ board.create('axis',[[0,0],[1,0]],{name:'Fichas',withLabel:true,label:{position:'rt',offset:[-35,-22]},ticks:{insertTicks:false, ticksDistance:1,drawLabels:true}});
+ board.create('axis',[[0,0],[0,1]],{name:'Dinero ($ miles)',withLabel:true,label:{position:'rt',offset:[10,-12]},ticks:{insertTicks:false,ticksDistance:1,drawLabels:true}});
+ line=board.create('functiongraph',[x=>0.5*x,0,10],{strokeColor:'#3157c8',strokeWidth:3});
+ point=board.create('point',[2,1],{name:'',size:5,fillColor:'#e19a25',strokeColor:'#9b5b00',fixed:true});
+ board.update();
+}
+function update(){
+ const q=Number($('qty').value), total=q*500;
+ $('qtyOut').textContent=q; $('money').textContent=money(total);
+ $('verbal').textContent=`Por ${q} ${q===1?'ficha':'fichas'} se reúnen ${money(total)}.`;
+ const vals=[1,2,3,4,5,6,7,8,9,10];
+ $('tableBody').innerHTML=vals.map(v=>`<tr ${v===q?'style="background:#fff2c9;font-weight:700"':''}><td>${v}</td><td>${money(v*500)}</td></tr>`).join('');
+ if(point){point.moveTo([q,total/1000],0);board.update();}
+}
+initGraph();update();$('qty').addEventListener('input',update);
+$('checkRatio').addEventListener('click',()=>{
+ const x=Number($('xcheck').value),y=Number($('ycheck').value);
+ if(!Number.isInteger(x)||x<1||x>10){$('ratioFeedback').textContent='Elige una cantidad entre 1 y 10 fichas.';return;}
+ if(y===500*x){$('ratioFeedback').textContent=`¡Bien observado! ${money(y)} ÷ ${x} = $500 por ficha. El cociente se mantiene.`;}
+ else{$('ratioFeedback').textContent=`Revisa el valor: para ${x} fichas corresponden ${money(500*x)}. ¿Qué operación puedes usar para comprobarlo?`;}
+});
+$('reveal').addEventListener('click',()=>{$('hint').textContent='Pista: prueba con 0 fichas. En el Plan A el total es $0; en el Plan B hay un cobro fijo de $1.000. ¿Qué ocurre con la razón dinero ÷ fichas y con el origen del gráfico?';});
+$('finish').addEventListener('click',()=>{
+ const a=$('definition').value.trim(),b=$('evidence').value.trim(),c=$('exit').value.trim();
+ $('finishFeedback').textContent=(a&&b&&c)?'¡Cierre completo! Gracias por explicar tu pensamiento y reconocer tu aporte.':'Puedes completar las ideas que faltan. Tómate tu tiempo: tu explicación importa.';
+});
+</script>
+</body></html>
