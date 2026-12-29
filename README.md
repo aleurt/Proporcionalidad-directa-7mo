@@ -1,0 +1,1 @@
+# Proporcionalidad-directa-7mo
